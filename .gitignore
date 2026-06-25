@@ -1,0 +1,18 @@
+# k6 temporary output in root (from ad-hoc runs)
+summary.html
+summary.json
+*.log
+
+# docs/results/ se COMMITUJE — je to důkaz pro recruitera
+# výjimky nejsou potřeba pokud výše neignoruji celou složku
+
+# Node (žádný package.json v projektu — čistě k6)
+node_modules/
+
+# Environment
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
