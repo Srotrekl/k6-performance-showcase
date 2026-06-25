@@ -2,6 +2,7 @@
 summary.html
 summary.json
 *.log
+*_output.txt
 
 # docs/results/ se COMMITUJE — je to důkaz pro recruitera
 # výjimky nejsou potřeba pokud výše neignoruji celou složku
