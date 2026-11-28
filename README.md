@@ -4,7 +4,13 @@
 [![k6](https://img.shields.io/badge/k6-performance-7D64FF?logo=k6)](https://k6.io/)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-End-to-end k6 performance testing suite against a live REST API — smoke gate, sustained load, stress ramp, and spike scenarios with CI/CD integration and structured findings.
+End-to-end k6 performance testing suite against a live REST API — smoke gate, sustained load, stress ramp, and spike scenarios with CI/CD integration and written findings. Smoke and load results are recorded. Stress and spike results are not recorded yet.
+
+---
+
+## Why I built this
+
+Functional tests show that an API works for one user, not how it behaves under load. I built this project to learn how to define pass criteria for response time and error rate in k6 and how to interpret the results.
 
 ---
 
@@ -41,12 +47,12 @@ k6-performance-showcase/
 ├── tests/
 │   ├── smoke/test_smoke.js            # 1 VU, 3 iterations — API health check
 │   ├── load/test_booking_load.js      # 50 VU × 5 min
-│   ├── stress/test_booking_stress.js  # ramp 0→200 VU, finds breaking point
+│   ├── stress/test_booking_stress.js  # ramp 0→200 VU
 │   └── spike/test_booking_spike.js    # sudden 200 req/s via ramping-arrival-rate
 ├── scenarios/booking_flow.js          # shared: auth → create → verify → delete
 ├── lib/helpers.js                     # data generator, auth token, BASE_URL
 ├── thresholds/sla.js                  # SLA constants (p95<500ms, error rate<1%)
-└── docs/results/findings.md           # breaking point analysis + methodology note
+└── docs/results/findings.md           # results and methodology notes
 ```
 
 ---
@@ -121,7 +127,24 @@ See [`docs/results/findings.md`](docs/results/findings.md) for full analysis.
 
 ---
 
+## What I learned
+
+- Latency alone is not enough. In the 50 VU load run the p95 stayed within the target while many delete checks failed.
+- Keeping thresholds in one shared file gives every test type explicit and consistent pass criteria.
+- Putting dynamic booking IDs into URLs creates a very large number of metric series. k6 warned about it, and grouping URLs with the `name` tag addresses it.
+
+## How I built it
+
+This is a self-study project built with AI assistance (Claude Code). I designed the test scenarios, gave the instructions, and reviewed and verified the results.
+
+## What I'd improve next
+
+- Confirm why delete requests failed (token expiry is only a hypothesis) by logging status codes and refreshing the token during the run.
+- Run the stress and spike tests, preferably against a local instance, and add the results to the findings.
+
+---
+
 ## Author
 
-**Steve Rotrekl** — QA Automation Engineer
+**Steve Rotrekl**, QA Tester
 [LinkedIn](https://linkedin.com/in/steve-rotrekl) · [GitHub](https://github.com/Srotrekl)
