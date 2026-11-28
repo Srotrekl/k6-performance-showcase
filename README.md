@@ -19,7 +19,7 @@ Functional tests show that an API works for one user, not how it behaves under l
 | Skill | How it shows up |
 |---|---|
 | Test pyramid | Smoke → Load → Stress → Spike, each with a defined purpose |
-| CI gate pattern | GitHub Actions: smoke must pass before load test runs |
+| CI gate pattern | GitHub Actions: smoke runs on push and pull request. The load test is started manually and only after smoke passes |
 | Threshold-based SLA | `thresholds/sla.js` — p95 < 500 ms, error rate < 1% |
 | Shared scenario reuse | `scenarios/booking_flow.js` imported by all four test types |
 | Setup/teardown pattern | Token fetched once in `setup()`, shared across all VUs via `data` |
@@ -35,7 +35,7 @@ Functional tests show that an API works for one user, not how it behaves under l
 | [k6](https://k6.io/) v2.0 | Load testing engine |
 | [k6-reporter](https://github.com/benc-uk/k6-reporter) | HTML summary reports |
 | [Restful Booker](https://restful-booker.herokuapp.com) | Live REST API test target |
-| GitHub Actions | CI/CD pipeline (smoke gate → load test) |
+| GitHub Actions | CI/CD pipeline (smoke on push, load on manual run) |
 
 ---
 
@@ -43,7 +43,7 @@ Functional tests show that an API works for one user, not how it behaves under l
 
 ```
 k6-performance-showcase/
-├── .github/workflows/performance.yml  # CI: smoke gate → load test
+├── .github/workflows/performance.yml  # CI: smoke on push, load on manual run
 ├── tests/
 │   ├── smoke/test_smoke.js            # 1 VU, 3 iterations — API health check
 │   ├── load/test_booking_load.js      # 50 VU × 5 min
@@ -124,6 +124,8 @@ See [`docs/results/findings.md`](docs/results/findings.md) for full analysis.
 | Load (50 VU × 5 min) | 143 ms | 20.51%\* | ✗ FAIL threshold |
 
 \* Error rate driven by DELETE 401/403 — likely token expiration during 5-minute run, not API instability. GET verify shows only 0.06% failure; latency stable throughout. See [findings.md](docs/results/findings.md) for full analysis.
+
+A later CI run on 2026-11-28 finished the load test with a 0% error rate, so the cause of the delete failures is not confirmed.
 
 ---
 
